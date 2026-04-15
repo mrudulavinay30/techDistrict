@@ -1,0 +1,27 @@
+
+> frontend@0.0.0 build
+> vite build
+
+vite v7.2.6 building client environment for production...
+transforming...
+✓ 3126 modules transformed.
+✗ Build failed in 9.26s
+error during build:
+src/pages/Home.jsx (1:20): "useState" is not exported by "node_modules/antd/es/index.js", imported by "src/pages/Home.jsx".
+file: /home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/src/pages/Home.jsx:1:20
+
+1: import { useEffect, useState } from 'antd';
+                       ^
+2: import { Row, Col, Spin, Alert, Typography, Pagination } from 'antd';
+3: import ProductCard from '../components/ProductCard';
+
+    at getRollupError (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
+    at error (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/parseAst.js:397:42)
+    at Module.error (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:16956:16)
+    at Module.traceVariable (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17412:29)
+    at ModuleScope.findVariable (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15076:39)
+    at ReturnValueScope.findVariable (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5649:38)
+    at FunctionBodyScope.findVariable (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5649:38)
+    at Identifier.bind (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5423:40)
+    at CallExpression.bind (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2813:23)
+    at CallExpression.bind (file:///home/v0id/.gemini/antigravity/scratch/shopping-platform/frontend/node_modules/rollup/dist/es/shared/node-entry.js:12123:15)

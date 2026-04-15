@@ -1,0 +1,126 @@
+/* Navbar.css - Amazon Style */
+
+.navbarContainer {
+    height: 60px;
+    background-color: #131921;
+    /* Amazon Dark Blue */
+    display: flex;
+    align-items: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbarLeft {
+    flex: 0.5;
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.logo:hover {
+    border: 1px solid white;
+    border-radius: 2px;
+}
+
+.navbarCenter {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 20px;
+}
+
+.searchbar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 4px;
+    width: 100%;
+    overflow: hidden;
+    height: 40px;
+}
+
+.searchbar:focus-within {
+    box-shadow: 0 0 0 2px #F3A847;
+    /* Amazon Focus Orange */
+}
+
+.searchInput {
+    border: none;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    padding-left: 10px;
+    font-size: 16px;
+}
+
+.searchIconContainer {
+    background-color: #febd69;
+    /* Amazon Search Yellow */
+    height: 100%;
+    width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.searchIconContainer:hover {
+    background-color: #f3a847;
+}
+
+.navbarRight {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 20px;
+}
+
+.navbarLinks {
+    display: flex;
+    align-items: center;
+}
+
+.navbarLink {
+    text-decoration: none;
+    color: white;
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+}
+
+.navbarLink:hover {
+    border: 1px solid white;
+    border-radius: 2px;
+}
+
+.navOptionLineOne {
+    font-size: 12px;
+}
+
+.navOptionLineTwo {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.basketCount {
+    margin-left: 5px;
+    margin-right: 10px;
+}

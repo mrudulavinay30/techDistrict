@@ -1,0 +1,118 @@
+/* Cart.css - Amazon Style */
+
+.checkout {
+    display: flex;
+    padding: 20px;
+    background-color: #EAEDED;
+    height: max-content;
+}
+
+.checkoutContainer {
+    display: flex;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.checkoutLeft {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.checkoutAd {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.checkoutTitle {
+    margin-right: 10px;
+    padding: 10px;
+    border-bottom: 1px solid lightgray;
+    background-color: white;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.checkoutProduct {
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: white;
+    padding: 20px;
+}
+
+.checkoutProductImage {
+    object-fit: contain;
+    width: 180px;
+    height: 180px;
+}
+
+.checkoutProductInfo {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.checkoutProductTitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: #007185;
+}
+
+.checkoutProductPrice {
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.checkoutProductRating {
+    display: flex;
+    margin-top: 5px;
+}
+
+.checkoutProduct button {
+    background: #f0c14b;
+    border: 1px solid;
+    margin-top: 10px;
+    border-color: #a88734 #9c7e31 #846a29;
+    color: #111;
+    cursor: pointer;
+    width: fit-content;
+    font-size: 12px;
+}
+
+.checkoutRight {
+    flex: 0.3;
+}
+
+.subtotal {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 300px;
+    height: 150px;
+    padding: 20px;
+    background-color: #f3f3f3;
+    border: 1px solid #dddddd;
+    border-radius: 3px;
+}
+
+.subtotalGift {
+    display: flex;
+    align-items: center;
+}
+
+.subtotalGift input {
+    margin-right: 5px;
+}
+
+.subtotal button {
+    background: #f0c14b;
+    border-radius: 2px;
+    width: 100%;
+    height: 30px;
+    border: 1px solid;
+    margin-top: 10px;
+    border-color: #a88734 #9c7e31 #846a29;
+    color: #111;
+    cursor: pointer;
+}
