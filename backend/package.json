@@ -23,6 +23,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^9.0.0",
     "razorpay": "^2.9.6",
+    "shopping-platform": "file:..",
     "stripe": "^20.0.0"
   },
   "devDependencies": {

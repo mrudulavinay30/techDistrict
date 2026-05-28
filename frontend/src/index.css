@@ -338,3 +338,30 @@ p.ant-typography { color: var(--text-secondary) !important; }
 .gap-16 { gap: 16px; }
 .gap-24 { gap: 24px; }
 .gap-32 { gap: 32px; }
+
+/* ===== DARK MODE ANT OVERRIDES FOR PASSWORD/AFFIX INPUTS ===== */
+.ant-input-affix-wrapper {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border) !important;
+}
+.ant-input-affix-wrapper input.ant-input {
+  background-color: transparent !important;
+  color: #fff !important;
+}
+.ant-input-password-icon {
+  color: var(--text-secondary) !important;
+}
+.ant-input-password-icon:hover {
+  color: #fff !important;
+}
+
+.ant-input-affix-wrapper .ant-input {
+  background: transparent !important;
+}
+
+/* ===== RESPONSIVE UTILITIES ===== */
+@media screen and (max-width: 768px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+}

@@ -292,7 +292,7 @@ const products = [
         description: "Works with Alexa/Google/Siri, SmartSensor Included, Indoor Air Quality Monitor, ENERGY STAR",
         price: 18599, originalPrice: 21199, discountPercentage: 12, isDeal: true,
         category: "Smart Home",
-        image: "https://images.unsplash.com/photo-1567606405788-66d498184d72?w=600&q=80",
+        image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&q=80",
         stock: 45, rating: 4.8, numReviews: 1245
     },
     {
@@ -316,7 +316,7 @@ const products = [
         description: "Wi-Fi Mini Outlet, Remote Control, Energy Monitoring, Timer, Works with Alexa/Google",
         price: 1399, originalPrice: 1699, discountPercentage: 20, isDeal: true,
         category: "Smart Home",
-        image: "https://images.unsplash.com/photo-1550524497-12d4f87b19dc?w=600&q=80",
+        image: "https://images.unsplash.com/photo-1595246140625-573b715d11dc?w=600&q=80",
         stock: 300, rating: 4.6, numReviews: 7890
     },
     {

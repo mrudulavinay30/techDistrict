@@ -34,7 +34,7 @@ const Home = () => {
             } catch (err) {
                 let errorMessage = err.message;
                 if (err.message === "Network Error") {
-                    errorMessage = "Network Error: Unable to reach the server. Please ensure the backend is running on port 5000 and MongoDB is connected.";
+                    errorMessage = "Network Error: Unable to reach the server. Please ensure the backend is running on port 5001 and MongoDB is connected.";
                 }
                 setError(errorMessage);
                 setLoading(false);

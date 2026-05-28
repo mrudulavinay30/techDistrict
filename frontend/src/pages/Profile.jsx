@@ -31,7 +31,7 @@ const Profile = () => {
 
     return (
         <div style={{ padding: '20px', display: 'flex', justifyContent: 'center' }}>
-            <Card style={{ width: 600 }}>
+            <Card style={{ maxWidth: 600, width: '100%', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
                 <Title level={2}>User Profile</Title>
                 <Form
                     layout="vertical"

@@ -10,12 +10,12 @@ const {
 } = require('../controllers/productController');
 const { protect, admin } = require('../middleware/authMiddleware');
 
-router.route('/').get(getProducts).post(protect, admin, createProduct);
+router.route('/').get(getProducts).post(protect, createProduct);
 router
     .route('/:id')
     .get(getProductById)
-    .delete(protect, admin, deleteProduct)
-    .put(protect, admin, updateProduct);
+    .delete(protect, deleteProduct)
+    .put(protect, updateProduct);
 router.route('/:id/reviews').post(protect, createProductReview);
 
 module.exports = router;

@@ -9,7 +9,7 @@ A professional, full-featured e-commerce platform built with the MERN stack, fea
 ## ✨ Features
 
 ### 🛒 E-Commerce Core
-- **32 Premium Products** across 6 categories (Electronics, Accessories, Wearables, Storage, Gaming, Home)
+- **55 Premium Products** across 11 categories (Audio, Wearables, Gaming, Computers, Mobile Accessories, Smart Home, Computer Accessories, Storage Devices, Monitors & Displays, Cameras & Photography, Office Electronics)
 - **High-Quality Images** from Unsplash for professional appearance
 - **Product Details** with descriptions, pricing, and ratings
 - **Shopping Cart** with add/remove/update quantity functionality
@@ -76,9 +76,9 @@ A professional, full-featured e-commerce platform built with the MERN stack, fea
 
 | Metric | Value |
 |--------|-------|
-| Total Products | 32 |
-| Categories | 6 |
-| Price Range | ₹14.99 - ₹2,499.99 |
+| Total Products | 55 |
+| Categories | 11 |
+| Price Range | ₹1,299 - ₹2,12,399 |
 | Payment Methods | 3 (Card, UPI, Net Banking) |
 | Average Rating | 4.7/5.0 |
 | Tech Stack | MERN |
@@ -86,65 +86,44 @@ A professional, full-featured e-commerce platform built with the MERN stack, fea
 ## 🛠️ Installation & Setup
 
 ### Prerequisites
-- **Node.js** (v14 or higher)
-- **MongoDB** (v4.4 or higher)
-- **npm** or **yarn**
+- **Node.js** (v16 or higher recommended)
+- **MongoDB** (v4.4 or higher, running locally on port 27017)
+- **npm** (v7 or higher)
 
-### Step 1: Clone Repository
+### Step 1: Install Dependencies
+You can install dependencies for the root, backend, and frontend in one single command from the project root directory:
 ```bash
-git clone <repository-url>
-cd shopping-platform
+npm run install-all
 ```
+This script will sequentially run `npm install` in the root folder, the `backend` folder, and the `frontend` folder.
 
-### Step 2: Install Dependencies
-
-**Backend:**
-```bash
-cd backend
-npm install
-```
-
-**Frontend:**
-```bash
-cd frontend
-npm install
-```
-
-### Step 3: Environment Variables
-
-Create `.env` file in the `backend` directory:
-
+### Step 2: Environment Variables Setup
+Create a `.env` file in the `backend` directory with the following variables:
 ```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/shop-app
-JWT_SECRET=your_jwt_secret_key_here
 NODE_ENV=development
+PORT=5001
+MONGO_URL=mongodb://localhost:27017/shopping-platform
+JWT_SECRET=your_jwt_secret_key_here
+PAYPAL_CLIENT_ID=your_paypal_client_id
 ```
+*(Note: Port 5001 is used here because port 5000 is commonly occupied by system services like PostgreSQL on Windows.)*
 
-### Step 4: Seed Database
-
+### Step 3: Seed the Database
+To populate the local MongoDB database with **55 premium products** (including real images, specifications, discount categories, and ratings), run:
 ```bash
 cd backend
 node seed_products.js
 ```
+You should see the message: `55 products seeded successfully`.
 
-This will populate the database with 32 premium products.
-
-### Step 5: Start Servers
-
-**Backend Server:**
+### Step 4: Run the Project
+To start both the backend server and the frontend Vite development server concurrently with a single command, run this from the project root:
 ```bash
-cd backend
-npm start
-```
-Server runs on: `http://localhost:5000`
-
-**Frontend Server:**
-```bash
-cd frontend
 npm run dev
 ```
-Frontend runs on: `http://localhost:5173`
+
+- **Frontend Server**: Runs on `http://localhost:5173`
+- **Backend API Server**: Runs on `http://localhost:5001` (proxied in the frontend API configurations)
 
 ## 📖 Usage Guide
 
@@ -282,7 +261,7 @@ node seed_products.js
 ### Can't login?
 - Check MongoDB is running
 - Verify `.env` file exists with correct values
-- Check backend server is running on port 5000
+- Check backend server is running on port 5001
 
 ### Payment not working?
 - Ensure you're logged in
@@ -302,7 +281,7 @@ node seed_products.js
 npm start          # Start production server
 npm run dev        # Start development server with nodemon
 node seed.js       # Seed sample data
-node seed_products.js  # Seed 32 products
+node seed_products.js  # Seed 55 products
 ```
 
 ### Frontend

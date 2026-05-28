@@ -93,7 +93,7 @@ const AmazonHeader = () => {
                             </div>
                         </Link>
 
-                        <div className="hide-on-mobile" onClick={() => setLocationModalVisible(true)} style={{ color: '#fff', cursor: 'pointer', padding: '8px 12px', borderRadius: '8px', transition: 'all 0.3s', border: '1px solid transparent', backgroundColor: 'rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }} onMouseEnter={(e) => e.currentTarget.style.border = '1px solid #24272F'} onMouseLeave={(e) => e.currentTarget.style.border = '1px solid transparent'}>
+                        <div className="hide-on-mobile" onClick={() => setLocationModalVisible(true)} style={{ color: '#fff', cursor: 'pointer', padding: '8px 12px', borderRadius: '8px', transition: 'all 0.3s', border: '1px solid transparent', backgroundColor: 'rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'center', flexShrink: 0, minWidth: '140px', whiteSpace: 'nowrap' }} onMouseEnter={(e) => e.currentTarget.style.border = '1px solid #24272F'} onMouseLeave={(e) => e.currentTarget.style.border = '1px solid transparent'}>
                             <div style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.2' }}><EnvironmentOutlined /> Deliver to</div>
                             <div style={{ fontWeight: '700', fontSize: '14px', color: '#fff', lineHeight: '1.2' }}>{appLocation.city}, {appLocation.country}</div>
                         </div>
@@ -207,6 +207,7 @@ const AmazonHeader = () => {
 
 
             <Modal
+                style={{ zIndex: 1600 }}
                 title={
                     <span style={{ color: '#fff', fontWeight: '700', fontSize: '18px' }}>📍 Choose your location</span>
                 }
@@ -216,7 +217,7 @@ const AmazonHeader = () => {
                 width={440}
                 styles={{
                     content: { background: '#15171C', border: '1px solid #24272F', borderRadius: '14px', padding: '24px' },
-                    header: { background: '#15171C', borderBottom: '1px solid #24272F', borderRadius: '14px 14px 0 0', paddingBottom: '12px' },
+                    header: { background: '#15171C', borderBottom: '1px solid #24272F', borderRadius: '14px 14px 0 0', paddingTop: '32px', paddingBottom: '12px' },
                     mask: { backdropFilter: 'blur(4px)' }
                 }}
             >

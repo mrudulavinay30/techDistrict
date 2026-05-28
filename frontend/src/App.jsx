@@ -16,6 +16,7 @@ import { LocationProvider } from './context/LocationContext';
 import Deals from './pages/Deals';
 import CustomerService from './pages/CustomerService';
 import GiftCards from './pages/GiftCards';
+import OrderDetail from './pages/OrderDetail';
 import Sell from './pages/Sell';
 
 const { Content, Footer } = Layout;
@@ -45,6 +46,7 @@ function App() {
               <Route path="/checkout" element={<PrivateRoute><Checkout /></PrivateRoute>} />
               <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
               <Route path="/orders" element={<PrivateRoute><Orders /></PrivateRoute>} />
+              <Route path="/order/:id" element={<PrivateRoute><OrderDetail /></PrivateRoute>} />
             </Routes>
           </Content>
           <Footer style={{ textAlign: 'center', background: 'var(--bg-card)', color: 'var(--text-secondary)', borderTop: '1px solid var(--border)', padding: '20px' }}>

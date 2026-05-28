@@ -19,6 +19,7 @@ const productSchema = new mongoose.Schema({
     stock: { type: Number, default: 0 },
     rating: { type: Number, default: 0 },
     numReviews: { type: Number, default: 0 },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     reviews: [reviewSchema]
 }, { timestamps: true });
 

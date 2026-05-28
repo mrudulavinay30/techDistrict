@@ -57,6 +57,11 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
     const order = await Order.findById(req.params.id);
 
     if (order) {
+        // Accept only successful payment status
+        if (req.body.status && req.body.status !== 'COMPLETED') {
+            res.status(400);
+            throw new Error('Payment verification failed');
+        }
         order.isPaid = true;
         order.paidAt = Date.now();
         order.paymentResult = {
@@ -65,7 +70,6 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
             update_time: req.body.update_time,
             email_address: req.body.email_address,
         };
-
         const updatedOrder = await order.save();
         res.json(updatedOrder);
     } else {

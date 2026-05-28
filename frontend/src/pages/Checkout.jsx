@@ -39,36 +39,36 @@ const Checkout = () => {
     };
 
     const processPayment = async (paymentDetails) => {
-        try {
-            // Create order first
-            const { data } = await api.post('/orders', {
-                orderItems: cartItems.map(item => ({
-                    name: item.name,
-                    quantity: item.qty,
-                    image: item.image,
-                    price: item.price,
-                    product: item._id
-                })),
-                shippingAddress,
-                paymentMethod: selectedPaymentType,
-                itemsPrice,
-                shippingPrice,
-                taxPrice,
-                totalPrice,
-            });
-
-            // Simulate payment processing
-            toast.success('Payment processed successfully!');
-            setPaymentModalVisible(false);
-            clearCart();
-            navigate('/orders');
-        } catch (err) {
-            toast.error(err.response?.data?.message || 'Failed to place order');
-        }
-    };
+    try {
+        // Create order first
+        const { data } = await api.post('/orders', {
+            orderItems: cartItems.map(item => ({
+                name: item.name,
+                quantity: item.qty,
+                image: item.image,
+                price: item.price,
+                product: item._id
+            })),
+            shippingAddress,
+            paymentMethod: selectedPaymentType,
+            itemsPrice,
+            shippingPrice,
+            taxPrice,
+            totalPrice,
+        });
+        // On success: clear cart, close payment modal and navigate to order detail
+        clearCart();
+        setPaymentModalVisible(false);
+        navigate(`/order/${data._id}`);
+    } catch (err) {
+        // Show error and keep modal open for retry
+        toast.error(err.response?.data?.message || 'Failed to process payment');
+    }
+};
 
     const PaymentModal = () => (
         <Modal
+            style={{ zIndex: 1500 }}
             title={
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     {selectedPaymentType === 'card' && <CreditCardOutlined style={{ fontSize: '24px' }} />}
@@ -87,16 +87,22 @@ const Checkout = () => {
                     <Form.Item
                         label="Card Number"
                         name="cardNumber"
-                        rules={[{ required: true, message: 'Please enter card number' }]}
+                        rules={[
+                            { required: true, message: 'Please enter card number' },
+                            { pattern: /^\d{16}$/, message: 'Card number must be exactly 16 digits' }
+                        ]}
                     >
-                        <Input placeholder="1234 5678 9012 3456" maxLength={19} />
+                        <Input placeholder="1234567890123456" maxLength={16} />
                     </Form.Item>
                     <Row gutter={16}>
                         <Col span={12}>
                             <Form.Item
                                 label="Expiry Date"
                                 name="expiry"
-                                rules={[{ required: true, message: 'Required' }]}
+                                rules={[
+                                    { required: true, message: 'Required' },
+                                    { pattern: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/, message: 'Use MM/YY format' }
+                                ]}
                             >
                                 <Input placeholder="MM/YY" maxLength={5} />
                             </Form.Item>
@@ -105,9 +111,12 @@ const Checkout = () => {
                             <Form.Item
                                 label="CVV"
                                 name="cvv"
-                                rules={[{ required: true, message: 'Required' }]}
+                                rules={[
+                                    { required: true, message: 'Required' },
+                                    { pattern: /^\d{3}$/, message: 'Must be 3 digits' }
+                                ]}
                             >
-                                <Input.Password placeholder="123" maxLength={3} />
+                                <Input.Password placeholder="123" maxLength={3} style={{ background: '#15171C', color: '#fff' }} />
                             </Form.Item>
                         </Col>
                     </Row>
@@ -133,9 +142,9 @@ const Checkout = () => {
                 <Form layout="vertical" onFinish={processPayment}>
                     <div style={{ textAlign: 'center', marginBottom: '20px' }}>
                         <img
-                            src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg"
-                            alt="UPI"
-                            style={{ width: '120px', marginBottom: '20px' }}
+                             src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg"
+                             alt="UPI"
+                             style={{ width: '120px', marginBottom: '20px' }}
                         />
                     </div>
                     <Form.Item
@@ -146,7 +155,7 @@ const Checkout = () => {
                             { pattern: /^[\w.-]+@[\w.-]+$/, message: 'Invalid UPI ID format' }
                         ]}
                     >
-                        <Input placeholder="yourname@paytm" suffix="@upi" />
+                        <Input placeholder="yourname@paytm" />
                     </Form.Item>
                     <div style={{ marginBottom: '20px', padding: '15px', background: '#f0f2f5', borderRadius: '8px' }}>
                         <Text type="secondary">Popular UPI Apps:</Text>
@@ -182,6 +191,7 @@ const Checkout = () => {
                             <Option value="axis">Axis Bank</Option>
                             <Option value="kotak">Kotak Mahindra Bank</Option>
                             <Option value="pnb">Punjab National Bank</Option>
+                            <Option value="fail">Simulated Failed Bank (Test)</Option>
                         </Select>
                     </Form.Item>
                     <Divider />
@@ -364,7 +374,7 @@ const Checkout = () => {
     ];
 
     return (
-        <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+        <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto', marginTop: '120px' }}>
             <Title level={2}>Checkout</Title>
             <Steps current={current} style={{ marginBottom: '40px' }}>
                 {steps.map((item) => (
