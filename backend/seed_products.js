@@ -266,7 +266,7 @@ const products = [
         description: "7200RPM SATA 6Gb/s, 256MB Cache, Designed for NAS, 3-Year Recovery Services",
         price: 29699, originalPrice: 33899, discountPercentage: 12, isDeal: false,
         category: "Storage Devices",
-        image: "https://images.unsplash.com/photo-1601185975820-19adb100cf96?w=600&q=80",
+        image: "/seagate_ironwolf.png",
         stock: 55, rating: 4.7, numReviews: 1234
     },
 
